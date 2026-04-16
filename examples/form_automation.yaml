@@ -1,0 +1,92 @@
+name: 表单自动填写
+description: 自动化填写网页表单的示例
+url: https://httpbin.org/forms/post
+
+variables:
+  customer_name: "张三"
+  customer_email: "zhangsan@example.com"
+  customer_phone: "13800138000"
+
+steps:
+  - name: 等待表单加载
+    action: wait
+    params:
+      seconds: 1
+    description: 等待表单元素加载完成
+
+  - name: 填写客户名称
+    action: type
+    params:
+      selector: "input[name='custname']"
+      text: "${customer_name}"
+      clear: true
+    description: 填写客户姓名
+
+  - name: 填写电话
+    action: type
+    params:
+      selector: "input[name='custtel']"
+      text: "${customer_phone}"
+      clear: true
+    description: 填写联系电话
+
+  - name: 填写邮箱
+    action: type
+    params:
+      selector: "input[name='custemail']"
+      text: "${customer_email}"
+      clear: true
+    description: 填写电子邮箱
+
+  - name: 选择尺寸
+    action: select
+    params:
+      selector: "select[name='size']"
+      value: "large"
+    description: 选择大号尺寸
+
+  - name: 选择配料
+    action: click
+    params:
+      selector: "input[name='topping'][value='bacon']"
+    description: 选择培根配料
+
+  - name: 填写配送时间
+    action: type
+    params:
+      selector: "input[name='delivery']"
+      text: "18:00"
+      clear: true
+    description: 设置配送时间
+
+  - name: 填写备注
+    action: type
+    params:
+      selector: "textarea[name='comments']"
+      text: "请尽快送达，谢谢！"
+      clear: true
+    description: 填写订单备注
+
+  - name: 截图表单
+    action: screenshot
+    params:
+      path: "screenshots/form_filled.png"
+    description: 保存填写后的表单截图
+
+  - name: 提交表单
+    action: click
+    params:
+      selector: "button[type='submit']"
+    description: 点击提交按钮
+
+  - name: 等待响应
+    action: wait
+    params:
+      seconds: 2
+    description: 等待服务器响应
+
+  - name: 截图结果
+    action: screenshot
+    params:
+      path: "screenshots/form_result.png"
+    description: 保存提交结果截图

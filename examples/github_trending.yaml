@@ -1,0 +1,55 @@
+name: GitHub Trending 抓取
+description: 抓取GitHub Trending页面的热门仓库信息
+url: https://github.com/trending
+
+variables:
+  language: "python"
+
+steps:
+  - name: 等待页面加载
+    action: wait
+    params:
+      seconds: 2
+    description: 等待页面完全加载
+
+  - name: 截图首页
+    action: screenshot
+    params:
+      path: "screenshots/trending_home.png"
+      full_page: false
+    description: 保存首页截图
+
+  - name: 提取仓库名称
+    action: extract
+    params:
+      selector: "article h2 a"
+      var_name: "repo_names"
+    description: 提取 trending 仓库名称列表
+
+  - name: 提取仓库描述
+    action: extract
+    params:
+      selector: "article p[class*='description']"
+      var_name: "repo_descriptions"
+    description: 提取仓库描述
+
+  - name: 提取星标数
+    action: extract
+    params:
+      selector: "article a[href*='stargazers']"
+      var_name: "repo_stars"
+    description: 提取仓库星标数
+
+  - name: 向下滚动
+    action: scroll
+    params:
+      direction: down
+      amount: 1000
+    description: 滚动查看更多仓库
+
+  - name: 最终截图
+    action: screenshot
+    params:
+      path: "screenshots/trending_final.png"
+      full_page: true
+    description: 保存完整页面截图

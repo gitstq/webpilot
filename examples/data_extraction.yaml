@@ -1,0 +1,89 @@
+name: 网页数据提取
+description: 从网页提取结构化数据的示例
+url: https://quotes.toscrape.com/
+
+variables:
+  target_author: "Albert Einstein"
+
+steps:
+  - name: 等待页面加载
+    action: wait
+    params:
+      seconds: 2
+    description: 等待页面完全加载
+
+  - name: 截图首页
+    action: screenshot
+    params:
+      path: "screenshots/quotes_home.png"
+    description: 保存首页截图
+
+  - name: 提取所有名言
+    action: extract
+    params:
+      selector: "div.quote span.text"
+      var_name: "quotes"
+    description: 提取页面上的所有名言
+
+  - name: 提取所有作者
+    action: extract
+    params:
+      selector: "div.quote small.author"
+      var_name: "authors"
+    description: 提取所有作者名称
+
+  - name: 提取所有标签
+    action: extract
+    params:
+      selector: "div.quote div.tags a"
+      var_name: "tags"
+    description: 提取所有标签
+
+  - name: 点击作者链接
+    action: click
+    params:
+      selector: "a[href='/author/Albert-Einstein']"
+    description: 点击查看爱因斯坦的详细信息
+
+  - name: 等待详情页加载
+    action: wait
+    params:
+      seconds: 2
+    description: 等待详情页加载
+
+  - name: 提取作者简介
+    action: extract
+    params:
+      selector: "div.author-description"
+      var_name: "author_bio"
+    description: 提取作者简介
+
+  - name: 截图作者页
+    action: screenshot
+    params:
+      path: "screenshots/author_detail.png"
+    description: 保存作者详情页截图
+
+  - name: 返回首页
+    action: navigate
+    params:
+      url: "https://quotes.toscrape.com/"
+    description: 返回首页
+
+  - name: 点击下一页
+    action: click
+    params:
+      selector: "li.next a"
+    description: 点击下一页按钮
+
+  - name: 等待页面加载
+    action: wait
+    params:
+      seconds: 2
+    description: 等待第二页加载
+
+  - name: 截图第二页
+    action: screenshot
+    params:
+      path: "screenshots/quotes_page2.png"
+    description: 保存第二页截图
