@@ -11,6 +11,10 @@
   讓AI代理輕鬆自動化瀏覽器操作，無需編寫代碼，配置即可運行
 </p>
 
+<p align="center">
+  🌐 <a href="README.md">简体中文</a> | <b>繁體中文</b> | <a href="README.en.md">English</a>
+</p>
+
 ---
 
 ## 🎉 項目介紹

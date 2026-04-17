@@ -11,6 +11,10 @@
   Enable AI agents to automate browser operations with zero coding - just configure and run
 </p>
 
+<p align="center">
+  🌐 <a href="README.md">简体中文</a> | <a href="README.zh-TW.md">繁體中文</a> | <b>English</b>
+</p>
+
 ---
 
 ## 🎉 Introduction
