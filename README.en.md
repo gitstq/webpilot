@@ -25,6 +25,7 @@ WebPilot is a lightweight, user-friendly browser automation framework inspired b
 - **Visual Execution Reports** - Automatically generate beautiful HTML execution reports with step-by-step screenshots
 - **Task Chain Orchestration** - Support complex multi-step task workflows
 - **AI Enhancement** - Optional LLM integration for intelligent decision-making and adaptive operations
+- **Multi-language Documentation** - Available in Simplified Chinese, Traditional Chinese, and English
 
 ### Pain Points Solved
 
